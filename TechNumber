@@ -1,0 +1,39 @@
+package constractors;
+import java.util.Scanner;
+public class Tech_num{
+	
+	public static int Countdigit(int n){
+		int count=0;
+		while(n!=0) {
+			count++;
+			n=n/10;
+		}
+		return count;
+	}
+	public static boolean isTechNumber(int n) {
+		int Countdigit=Countdigit(n);
+		if(Countdigit%2!=0)return false;
+		int firstHalf=n/power(10,(Countdigit/2));
+		int secHalf=n%power(10,(Countdigit/2));
+		int sum=firstHalf+secHalf;
+		int sqr=sum*sum;
+		if(sqr==n)return true;
+		else return false;
+	}
+	public static int power(int base,int expo) {
+		int res=base;
+		for (int i=1; i<expo;i++) {
+			res=res*base;
+		}
+		return res;
+	}
+	public static void main(String[] args) {
+		System.out.println("Enter the a number to check Tech number or not :");
+		Scanner sc=new Scanner(System.in);
+		int e=sc.nextInt();
+		boolean result=isTechNumber(e);
+		if(result)System.out.println(e+" Is  Tech number");
+		else System.out.println(e+"  Is not Tech number");
+
+	}
+}
