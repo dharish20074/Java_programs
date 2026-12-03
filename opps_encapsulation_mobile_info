@@ -1,0 +1,56 @@
+package encapsulation;
+
+public class Mobile {
+	private String brand;
+	private String model;
+	private double price;
+	private int btrypercentage;
+	 public Mobile(String brand) {
+		 this.brand=brand;
+	 }
+	 public Mobile(String brand, String model, double price, int btrypercentage) {
+		this.brand = brand;
+		this.model = model;
+		this.price = price;
+		this.btrypercentage = btrypercentage;
+	 }
+	 public String getBrand() {
+		 return brand;
+	 }
+	 public void setBrand(String brand) {
+		 this.brand = brand;
+	 }
+	 public String getModel() {
+		 return model;
+	 }
+	 public void setModel(String model) {
+		 this.model = model;
+	 }
+	 public double getPrice() {
+		 return price;
+	 }
+	 public void setPrice(double price) {
+		 if(price>0)this.price = price;
+		 else System.out.println("price can not be " + price);
+	 }
+	 public int getBtrypercentage() {
+		 return btrypercentage;
+	 }
+	 public void setBtrypercentage(int btrypercentage) {
+		 this.btrypercentage = btrypercentage;
+	 }
+	 public void chargeBattery(int charge) {
+		 if(charge>0 && charge <=100) {
+			 setBtrypercentage(charge);
+		 }
+		 else System.out.println("Battery percentage cannot be : "+ charge);
+	 }
+	 public void printDetails() {
+		 System.out.println("Brand =" +this.brand);
+		 System.out.println("model= "+this.model);
+		 System.out.println("price= "+this.price);
+		 System.out.println("battary = "+ this.btrypercentage);
+	 }
+	
+
+}
