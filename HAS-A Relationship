@@ -1,0 +1,66 @@
+
+// Represents a Mobile and contains a Battery object
+package has_a;
+
+public class Mobile {
+	private double price;
+	private String brand;
+	private Battery battery;
+	public Mobile(double price, String brand, Battery battery) {
+		super();
+		this.price = price;
+		this.brand = brand;
+		this.battery = battery;
+	}
+	public double getPrice() {
+		return price;
+	}
+	public void setPrice(double price) {
+		this.price = price;
+	}
+	public String getBrand() {
+		return brand;
+	}
+	public void setBrand(String brand) {
+		this.brand = brand;
+	}
+	public Battery getBattery() {
+		return battery;
+	}
+	public void setBattery(Battery battery) {
+		this.battery = battery;
+	}
+}
+
+//Creates objects and executes the program.
+package has_a;
+
+public class Battery {
+	private double Capacity;
+	public Battery(double Capacity) {
+		this.Capacity=Capacity;
+	}
+	public double getCapacity() {
+		return Capacity;
+	}
+	public void setCapacity(double Capacity) {
+		this.Capacity=Capacity;
+	}
+}
+//Creates objects and executes the program.
+
+package has_a;
+
+public class Driver {
+	public static void main(String[] args) {
+		Battery b1=new Battery(8500);
+		Mobile m=new Mobile(4500.0,"Oppo",b1);
+		
+		System.out.println("Brand = "+ m.getBrand());
+		System.out.println("Price = "+ m.getPrice());
+		System.out.println(m.getBattery().getCapacity());		
+	}
+
+}
+
+
