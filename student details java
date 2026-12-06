@@ -1,0 +1,56 @@
+class Student {
+
+    private int id;
+    private String name;
+    private double mark;
+
+    // Setter methods
+    public void setId(int id) {
+        this.id = id;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public void setMark(double mark) {
+        if (mark >= 0 && mark <= 100) {
+            this.mark = mark;
+        } else {
+            System.out.println("Invalid Mark!");
+        }
+    }
+
+    // Getter methods
+    public int getId() {
+        return id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public double getMark() {
+        return mark;
+    }
+}
+
+public class StudentDetails {
+
+    public static void main(String[] args) {
+
+        Student s = new Student();
+
+        // Setting values
+        s.setId(101);
+        s.setName("Harish");
+        s.setMark(95.5);
+
+        // Getting values
+        System.out.println("Student Details");
+        System.out.println("------------------");
+        System.out.println("ID: " + s.getId());
+        System.out.println("Name: " + s.getName());
+        System.out.println("Mark: " + s.getMark());
+    }
+}
