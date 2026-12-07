@@ -1,0 +1,32 @@
+package programs;
+import java.util.Scanner;
+public class Automorphic {
+	public static void main(String[] args) {
+		Scanner s=new Scanner(System.in);
+		System.out.println("Enter the number to check automorphic or not: ");
+		int num=s.nextInt();
+		isAutomorphic(num);
+		if(isAutomorphic(num)==true) {
+			System.out.println(num +"  Is number is Automorphic number");
+		}
+		}
+		public static int digicount(int num) {
+			int count=0;
+			while(num!=0) {
+				count++;
+				num=num/10;
+			}
+			return count;
+		}
+		public static boolean isAutomorphic(int num) {
+			int count=digicount(num);
+			int sqr=num*num;
+			int lasthalf=(int)(sqr%Math.pow(10, count));
+			if(num==lasthalf) {
+				return true;
+			}
+			return false;
+		}
+	}
+	
+
