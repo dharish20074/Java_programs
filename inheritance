@@ -1,0 +1,70 @@
+package inheritance;   // parent calsss
+public class Human {
+	String name;
+	int age;
+	public Human() {
+		super(); // object class constractor,its a super call statement
+		System.out.println("Object created");
+		System.out.println();
+	}
+	public Human(int age){
+		this();
+		this.age=age;
+	}
+	public Human(String name){
+		this();
+		this.name=name;
+	}
+	public Human(String name,int age){
+		this(age);
+		this.name=name;
+	}
+}
+//----------------------------------------------------------------------------------------------------------------------------------------
+package inheritance;     
+
+public class Student extends Human0{           // child classsss
+	double fee;
+	long mobile;
+	public Student() {
+		super();
+	}
+	public Student (String name,int age,double fee,long mobile) {
+		super(name,age);
+		this.fee=fee;
+		this.mobile=mobile;
+	}
+	public Student(int age,String name) {
+		super(age);
+		this.name=name;
+	}
+	public Student(String name) {
+		super(name);
+	}
+
+	public void printDetails() {
+		System.out.println("Name =" + name);
+		System.out.println("age =" + age);
+		System.out.println("mobile =" +mobile );
+		System.out.println("feeee =" + fee);
+		
+	}
+
+}
+//------------------------------------------------------------------------------------------------------------------------------------------
+
+package inheritance;
+
+public class Driver {
+	public static void main(String[] args) {
+		Student s1=new Student("Sai pallavi ",19,10000.00,923857496);
+		Student s2=new Student(88,"kicha");
+		Student s3=new Student("hari");
+		s1.printDetails();
+		System.out.println();
+		s2.printDetails();
+		System.out.println();
+		s3.printDetails();
+	}
+
+}
