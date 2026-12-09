@@ -1,0 +1,65 @@
+package inheritance;
+// parent classssssssssssss
+public class Device {
+	String brand;
+	double price;
+	public Device(String brand, double price) {
+		this.brand = brand;
+		this.price = price;
+	}
+}
+//--------------------------------------------------------------------------------------
+// child class 1------
+package inheritance;
+
+public class Laptop extends Device {
+	String model;
+	int ram;
+	public Laptop(String brand, double price, String model, int ram) {
+		super(brand, price);
+		this.model = model;
+		this.ram = ram;
+	}
+	public void printDetails() {
+		System.out.println("Brand ="+brand);
+		System.out.println("Price ="+price);
+		System.out.println("model  ="+model);
+		System.out.println("ram ="+ram);
+		
+
+	}
+}
+
+//--------------------------------------------------------------------------------------------
+//child class 2------------
+package inheritance;
+
+public class Phone extends Device {
+	String model;
+	int RAM;
+	public Phone(String brand, double price, String model, int RAM) {
+		super(brand, price);
+		this.model = model;
+		this.RAM = RAM;
+	}
+	public void printDetails() {
+		System.out.println("model  ="+model);
+		System.out.println("RAm ="+RAM);
+		System.out.println("Brand ="+brand);
+		System.out.println("Price ="+price);
+
+	}
+}
+//---------------------------------------------------------------------------------------
+// driver class 
+package inheritance;
+
+public class Driverr {
+	public static void main(String[] args) {
+		Phone d1=new Phone("Iphone",19999.00,"20 pro max",256);
+		d1.printDetails();
+		System.out.println();
+		Laptop l1=new Laptop("macc",99999.00,"mac book pro",512);
+		l1.printDetails();
+	}
+}
