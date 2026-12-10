@@ -1,0 +1,33 @@
+package programs;
+
+import java.util.Scanner;
+public class Perfectnumber {
+	public static int printFactors(int num) {
+		int temp=num;
+		int sum=0;
+		for(int i=1;i<=num/2;i++) {
+			if(num%i==0) {
+				sum=sum+i;
+			}
+		}
+		sum=sum+num;
+		return sum;
+		
+	}
+	public static void perfectnumbers(int sum,int num) {
+		int s=sum-num;
+		if(s==num) {
+			System.out.println("perfect number");
+		}
+		else {
+			System.out.println("not peefect number");
+		}
+	}
+	public static void main(String[] args) {
+		Scanner sc=new Scanner(System.in);
+		System.out.println("Enter the number to perform the factornumbers :");
+		int num=sc.nextInt();
+		int sum=printFactors(num);
+		perfectnumbers(sum,num);
+	}
+}
