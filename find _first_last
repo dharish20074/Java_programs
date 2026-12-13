@@ -1,0 +1,34 @@
+```java
+package level1_basics;
+
+import java.util.Scanner;
+
+public class FindFirstLastDigit {
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter a number: ");
+        int num = sc.nextInt();
+
+        // Convert to long to safely handle Integer.MIN_VALUE
+        long n = Math.abs((long) num);
+
+        int lastDigit = (int) (n % 10);
+        long temp = n;
+
+        // Find the first digit
+        while (temp >= 10) {
+            temp = temp / 10;
+        }
+
+        int firstDigit = (int) temp;
+
+        System.out.println("First digit: " + firstDigit);
+        System.out.println("Last digit: " + lastDigit);
+
+        sc.close();
+    }
+}
+```
