@@ -1,0 +1,31 @@
+package programs;
+import java.util.Scanner;
+public class BoucyNum {
+    public boolean Bouncy(int n) {
+        boolean increasing = false;
+        boolean decreasing = false;
+        while (n>9){
+            int last=n%10;
+            int secondLast=(n/10)%10;
+            if (last>secondLast) {
+                increasing=true;
+            }
+            else if (last<secondLast) {
+                decreasing=true;
+            }
+            n=n/10;
+        }
+        return increasing && decreasing;
+    }
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Enter a number:");
+        int n = sc.nextInt();
+        BoucyNum obj = new BoucyNum();
+        if (obj.Bouncy(n)) {
+            System.out.println("Bouncy Number");
+        } else {
+            System.out.println("Not a Bouncy Number");
+        }
+    }
+}
