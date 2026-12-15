@@ -1,0 +1,51 @@
+public class DefaultSolution{
+    public static boolean isSmith(int num) {
+        if (num <= 1 || isPrime(num)) {
+            return false; // Smith numbers must be composite
+        }
+
+        int originalSum = digitSum(num);
+        int temp = num;
+        int factorSum = 0;
+
+        // Find prime factors
+        for (int i = 2; i * i <= temp; i++) {
+            while (num % i == 0) {
+                factorSum += digitSum(i);
+                num /= i;
+            }
+        }
+
+        // If remaining number > 1 → it's also a prime factor
+        if (num > 1) {
+            factorSum += digitSum(num);
+        }
+
+        return originalSum == factorSum;
+    }
+
+    // Function to check if number is prime
+    static boolean isPrime(int n) {
+        if (n <= 1) return false;
+        if (n <= 3) return true;
+
+        if (n % 2 == 0 || n % 3 == 0) return false;
+
+        for (int i = 5; i * i <= n; i += 6) {
+            if (n % i == 0 || n % (i + 2) == 0)
+                return false;
+        }
+        return true;
+    }
+
+    // Function to calculate sum of digits
+    static int digitSum(int n) {
+        int sum = 0;
+        n = Math.abs(n);
+        while (n > 0) {
+            sum += n % 10;
+            n /= 10;
+        }
+        return sum;
+    }
+}
