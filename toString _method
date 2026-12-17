@@ -1,0 +1,19 @@
+package InterfaceExample;
+
+public class Parent extends Object{
+	int id;
+	String name;
+	
+	public Parent(int id, String name) {
+		this.id = id;
+		this.name = name;
+	}
+	public String toString() {
+		return "[Id: "+id+",Name: "+name+"]";
+	}
+	public static void main(String[] args) {
+		Object p2=new Parent(42,"Rohit");
+		System.out.println(p2.toString());
+	}
+
+}
